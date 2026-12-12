@@ -83,3 +83,22 @@ Candidate separate workstream: https://github.com/BR1UHNz/retina-5k-imac-linux .
 El arranque de Fedora 45 con GC001, las tres pantallas, OpenGL y Chrome Wayland funcionan en pruebas preliminares. La suspensión profunda con parámetros predeterminados perdió ambas pantallas externas. El SMC permite consultar temperaturas y ventilador sin modificar su control. No se ha demostrado estabilidad prolongada, suspensión con GC001 ni compatibilidad con el kernel actualizado. Retina 5K sigue en investigación. Mantener Fedora 43 intacto hasta completar respaldo y validación.
 
 Official media: https://fedoraproject.org/workstation/download/
+
+## Increment 003 — Extended stability and thermal recovery
+
+11 December 2026, local time. GC001, Fedora 45 live kernel 7.2.11-300.fc45.
+
+| Uptime (min) | TG0D C | TG0F C | Fan RPM | Connected displays |
+|---:|---:|---:|---:|---:|
+| 16 | 62 | 62.25 | 1206 | 3/3 |
+| 41 | 64 | 64.5 | 1202 | 3/3 |
+| 45 | 70 | 70.5 | 1203 | 3/3 |
+| 46 | 73 | 73 | 1203 | 3/3 |
+| 50 | 68 | 68.5 | 1203 | 3/3 |
+| 53 | 67 | 67.25 | 1202 | 3/3 |
+
+Workload increased and then decreased (one-minute load average 3.52 at 46 min, 0.18 at 50 min). Exact multimedia workload and hardware decoding were not confirmed. Temperatures recovered after load reduction, with fan near minimum throughout. These are snapshots, not continuous telemetry; sustained thermal equilibrium and fan ramp remain unverified. The 85 C experimental stopping threshold is conservative, not a manufacturer specification.
+
+At 55 minutes, filtered kernel journal (amdgpu, drm, thunderbolt, pciehp; error/fail/timeout/reset/hang/fault/warn) returned only the initial Thunderbolt device-link creation failure. No matching AMDGPU errors. systemctl --failed returned zero units. Preliminary extended operation passes; uninterrupted display operation and a full hour are not independently established. No suspend test under GC001, updated-kernel validation or independent backup yet. No production migration approval.
+
+**Español:** A los 55 minutos no se encontraron errores AMDGPU en el filtro utilizado ni servicios fallidos. Las tres pantallas permanecieron conectadas en cada captura. Las temperaturas bajaron al reducir la carga; la respuesta del ventilador bajo carga sostenida sigue sin comprobarse. Pendientes: respaldo independiente, kernel actualizado y suspensión con GC001.
