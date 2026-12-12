@@ -1,0 +1,5 @@
+*.log
+monitors.xml
+private/
+.env
+.env.*
