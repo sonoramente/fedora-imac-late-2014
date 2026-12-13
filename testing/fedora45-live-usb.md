@@ -102,3 +102,69 @@ Workload increased and then decreased (one-minute load average 3.52 at 46 min, 0
 At 55 minutes, filtered kernel journal (amdgpu, drm, thunderbolt, pciehp; error/fail/timeout/reset/hang/fault/warn) returned only the initial Thunderbolt device-link creation failure. No matching AMDGPU errors. systemctl --failed returned zero units. Preliminary extended operation passes; uninterrupted display operation and a full hour are not independently established. No suspend test under GC001, updated-kernel validation or independent backup yet. No production migration approval.
 
 **Español:** A los 55 minutos no se encontraron errores AMDGPU en el filtro utilizado ni servicios fallidos. Las tres pantallas permanecieron conectadas en cada captura. Las temperaturas bajaron al reducir la carga; la respuesta del ventilador bajo carga sostenida sigue sin comprobarse. Pendientes: respaldo independiente, kernel actualizado y suspensión con GC001.
+
+
+## Increment 004 — Display power management and network acceptance
+
+12–13 December 2026 (local/UTC boundary). Four live boots completed in total, three with GC001. Earlier pending statements above describe their respective test dates; this increment supersedes the earlier acceptance checklist.
+
+### T003 — Third live boot, GC001
+
+Kernel 7.2.11-300.fc45; runpm=0 and dpm=0 verified. Both Thunderbolt displays and internal panel connected. Automatic AC suspension and GNOME power-button action set to nothing. Idle delay set to 60 seconds. Mutter idle monitoring and libinput events indicated recurring Wacom Intuos3 pen activity; the exact intervention that stopped it was not recorded. User confirmed dimming recovery and all three screens going black and recovering after the idle interval. Physical monitor power state was not measured. At 40 minutes all three connectors remained connected, filtered kernel journal showed only the recurring boot-time Thunderbolt device-link warning, and no failed services were reported.
+
+### T003.6 — Explicit s2idle suspension and recovery
+
+Temporary test commands (historical record, NOT recommended for routine operation):
+
+```bash
+echo s2idle | sudo tee /sys/power/mem_sleep
+sudo systemctl suspend
+```
+
+After approximately four minutes, a brief physical power-button press restored the internal display only. DP-2 and DP-3 remained disconnected; boltctl still reported both Thunderbolt devices authorized at 10 Gb/s. This does not establish that display tunnels were functional. Filtered journal recorded suspend entry, GART reinitialization, UVD/VCE initialization, USB reset and suspend exit; no failed services. Root cause remains unresolved.
+
+| Checkpoint | TG0D C | TG0F C | Fan RPM | Connected displays |
+|---|---:|---:|---:|---:|
+| Before suspend | 64 | 64.25 | 1207 | 3/3 |
+| After resume, uptime 53 min | 62 | 62 | 1195 | 1/3 |
+
+No abnormal temperature rise in the sampled post-resume SMC readings. Different sensors, sleep modes and display workloads prevent a direct causal comparison with T002.
+
+R001: writing detect to DP-2 and DP-3 status attributes did not restore either connector. Physical hot-plug and display AC cycling were not tested. Reboot restored all three displays. Deep suspension with GC001 remains untested.
+
+### T004 — Fourth live boot, GC001
+
+User confirmed all three displays operational after reboot with GC001. Rapid idle test configuration supplied:
+
+```bash
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+gsettings set org.gnome.settings-daemon.plugins.power power-button-action 'nothing'
+gsettings set org.gnome.settings-daemon.plugins.power idle-dim true
+gsettings set org.gnome.settings-daemon.plugins.power idle-brightness 10
+gsettings set org.gnome.desktop.session idle-delay 30
+```
+
+User accepted the resulting display behavior as sufficient. Exact per-monitor brightness, timing and command readback were not supplied; do not interpret acceptance as quantitative validation. Settings are temporary in the live environment.
+
+### GC001-PM01 — Adopted policy, implementation pending
+
+Retain both AMDGPU boot parameters. Prefer dimming after approximately one minute and 90% dimming (10% brightness remaining) after ten minutes; screen blanking and recovery are acceptable. Disable system suspension, hibernation, hybrid sleep and suspend-then-hibernate in production. Keep applications running during display inactivity. GNOME's standard settings do not provide independent two-stage dimming or guaranteed external monitor brightness control. Exact implementation deferred. The gsettings commands above do not block explicit system sleep requests; system-wide sleep restrictions have not yet been applied.
+
+### Network compatibility
+
+BCM4360 [14e4:43a0], Apple subsystem [106b:0142], bound to bcma-pci-bridge. b43, ssb and bcma modules loaded; no wireless interface in nmcli and no wl module loaded. Built-in Ethernet enp4s0f0 connected and selected by route lookup. Two additional Ethernet interfaces detected but unavailable. Internet access is wired, not Wi-Fi. Retain wired connectivity during migration; verify RPM Fusion akmod-wl, broadcom-wl and matching kernel-devel against the target kernel. No wireless driver installation attempted in live session.
+
+### Updated acceptance and next steps
+
+- [x] Three-display boot and accelerated graphics, preliminary normal desktop operation.
+- [x] Screen dimming and blanking recovery, user acceptance.
+- [x] Wired network access.
+- [x] Reboot recovery after failed suspension.
+- [ ] System sleep recovery: failed with default deep and GC001 s2idle; excluded from intended routine use.
+- [ ] Permanent GC001-PM01 implementation and verification.
+- [ ] Updated Fedora 45 kernel, proprietary Wi-Fi and Steam gaming validation.
+- [ ] Independent backup and recovery before migration.
+
+Live USB phase accepted for intended non-suspending desktop usage; production migration not yet approved. Next: return to installed Fedora 43 using known working kernel 7.0.14-101.fc43, prepare independent backup and recovery, then validate updated target kernel. Native 5K research deferred. No internal installation performed; internal mount state was not independently checked in the final live session.
+
+**Español:** Se completaron cuatro arranques Live USB. El usuario acepta la atenuación y recuperación de pantallas. La suspensión s2idle con GC001 perdió ambas pantallas externas; la detección forzada no las recuperó, pero el reinicio sí. Se adopta GC001-PM01 como política pendiente de implementación: atenuación, sin suspensión ni hibernación. La conexión a Internet es Ethernet; Wi-Fi BCM4360 requiere validar el controlador propietario. Siguiente fase: respaldo y recuperación antes de validar el kernel actualizado y migrar. No se publican direcciones privadas, identificadores de dispositivos individuales ni registros completos.
