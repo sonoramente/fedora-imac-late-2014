@@ -13,7 +13,7 @@ This repository documents real-hardware Linux compatibility, graphics stability 
 
 ## Critical graphics and kernel notes
 
-GC001 uses `amdgpu.runpm=0 amdgpu.dpm=0`. Both values were verified at runtime; individual necessity is untested. Instability was reported after a kernel update; 7.3.6 is suspected, not confirmed. Selecting 7.0.14 in GRUB restored operation. Fedora 43 is end-of-life; this is historical evidence, not a recommendation to remain on unsupported software. Fedora 45 is untested.
+GC001 uses `amdgpu.runpm=0 amdgpu.dpm=0`. Both values were verified at runtime; individual necessity is untested. Instability was reported after a kernel update; 7.3.6 is suspected, not confirmed. Selecting 7.0.14 in GRUB restored operation. Fedora 43 is end-of-life; this is historical evidence, not a recommendation to remain on unsupported software. Fedora 45 Live (kernel 7.2.11-300.fc45) passed intended non-suspending desktop and SFS functional tests; production migration remains pending.
 
 ## Documentation / Documentación
 
@@ -28,6 +28,16 @@ GC001 uses `amdgpu.runpm=0 amdgpu.dpm=0`. Both values were verified at runtime; 
 - [GC001](configurations/gc001-fedora43.md)
 - [Incidents](incidents/README.md)
 - [Fedora 45 testing](testing/fedora45-live-usb.md)
+
+- [SFS001 baseline](configurations/sfs001-fedora43.md)
+- [FM001 fan management](configurations/fm001-fan-management.md)
+- [Steam and Proton](applications/steam-proton.md)
+- [SFS acceptance](applications/spaceflight-simulator.md)
+- [Recovery and independent backup](recovery/sfs-backup-and-restore.md)
+
+## Increment 005 — 13 December 2026
+
+F003 data preservation and application acceptance complete. Both recovery archives verified on secondary HDD and independent computer. FM001 automatic minimum 2000 RPM validated in monitored gameplay, not persistent. Next: prepare controlled migration, validate updated kernel, implement persistent fan and sleep policies, verify Wi-Fi and production acceptance. No production migration approval yet.
 
 ## Scope and limitations
 
@@ -50,7 +60,7 @@ Este repositorio documenta compatibilidad, estabilidad gráfica y recuperación 
 
 ## Notas críticas sobre gráficos y kernel
 
-GC001 utiliza `amdgpu.runpm=0 amdgpu.dpm=0`. Ambos valores se verificaron durante la ejecución; su necesidad individual no se ha probado. Se reportó inestabilidad tras actualizar el kernel; se sospecha de 7.3.6, sin confirmación. Seleccionar 7.0.14 en GRUB recuperó el funcionamiento. Fedora 43 ha terminado su soporte; esta referencia es evidencia histórica, no una recomendación de mantener software sin soporte. Fedora 45 aún no se ha probado.
+GC001 utiliza `amdgpu.runpm=0 amdgpu.dpm=0`. Ambos valores se verificaron durante la ejecución; su necesidad individual no se ha probado. Se reportó inestabilidad tras actualizar el kernel; se sospecha de 7.3.6, sin confirmación. Seleccionar 7.0.14 en GRUB recuperó el funcionamiento. Fedora 43 ha terminado su soporte; esta referencia es evidencia histórica, no una recomendación de mantener software sin soporte. Fedora 45 Live superó pruebas de escritorio sin suspensión y SFS; migración pendiente.
 
 ## Alcance y limitaciones
 
