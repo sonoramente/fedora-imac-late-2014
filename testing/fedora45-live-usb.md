@@ -168,3 +168,13 @@ BCM4360 [14e4:43a0], Apple subsystem [106b:0142], bound to bcma-pci-bridge. b43,
 Live USB phase accepted for intended non-suspending desktop usage; production migration not yet approved. Next: return to installed Fedora 43 using known working kernel 7.0.14-101.fc43, prepare independent backup and recovery, then validate updated target kernel. Native 5K research deferred. No internal installation performed; internal mount state was not independently checked in the final live session.
 
 **Español:** Se completaron cuatro arranques Live USB. El usuario acepta la atenuación y recuperación de pantallas. La suspensión s2idle con GC001 perdió ambas pantallas externas; la detección forzada no las recuperó, pero el reinicio sí. Se adopta GC001-PM01 como política pendiente de implementación: atenuación, sin suspensión ni hibernación. La conexión a Internet es Ethernet; Wi-Fi BCM4360 requiere validar el controlador propietario. Siguiente fase: respaldo y recuperación antes de validar el kernel actualizado y migrar. No se publican direcciones privadas, identificadores de dispositivos individuales ni registros completos.
+
+## Increment 005 — SFS recovery and thermal acceptance
+
+13 December 2026. F003 complete for scoped data preservation and application acceptance. Primary SSD partitions observed unmounted during live preflight. Steam initialized on secondary HDD; user confirmed smooth SFS gameplay, existing worlds, custom spacecraft, mods and save/reopen. Second test recorded 556 samples over 47m22s, GPU SMC and CPU package peaks 65 C, automatic fan minimum 2000 RPM. Exact gameplay duration and active application builds not verified. Initial freeze cause unknown. Earlier maximum fan estimate superseded by observed 2992–3004 RPM.
+
+Both original archives passed SHA-256 after testing and on an independent computer. Temporary SSH stopped, port 22 closed. Backup covers SFS only. See [FM001](../configurations/fm001-fan-management.md), [SFS acceptance](../applications/spaceflight-simulator.md), [recovery](../recovery/sfs-backup-and-restore.md).
+
+Pending: updated kernel, Wi-Fi, persistent FM001 and GC001-PM01, production approval. No system sleep acceptance or native 5K validation. No production installation performed.
+
+**Español:** F003 completada: juego y recuperación funcional aceptados, respaldo independiente verificado. Pendientes kernel actualizado, Wi-Fi, persistencia de ventilador y política de suspensión, y aprobación de migración.
